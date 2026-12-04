@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.x2v-co/toolkit-fun",
+  "title": "ToolkitFun Document to Markdown",
+  "description": "Convert PDF, Office docs & web URLs into clean Markdown, with Pro+ table/two-column & OCR mode.",
+  "version": "2.0.0",
+  "websiteUrl": "https://toolkit.fun/document-to-markdown",
+  "repository": {
+    "url": "https://github.com/x2v-co/toolkit.fun",
+    "source": "github",
+    "id": "1121109073"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://toolkit.fun/mcp?mode=both",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer API token generated at https://toolkit.fun/app#api (format: Bearer tk_...)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
