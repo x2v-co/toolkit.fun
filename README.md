@@ -82,10 +82,10 @@ curl -X POST "https://toolkit.fun/api/v1/worker-jobs/anydoc/convert" \
 | Plan | Monthly Price (Global / CN) | Conversions / mo | Max File Size | High-Accuracy PDF & OCR | Retention |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Guest** | Free (no login) | 3 / day | 2 MiB | Standard only | 1 hour |
-| **Free** | \$0 / ¥0 | 10 / mo | 4 MiB | Standard only | 7 days |
-| **Pro** | \$19 / ¥39 | 300 / mo | 8 MiB | Up to **20 pages/doc** | 30 days |
-| **Plus** | \$29 / ¥99 | 1,000 / mo | 16 MiB | Up to **40 pages/doc** | 60 days |
-| **Team (5 seats)** | \$79 / ¥299 | 5,000 / mo | 32 MiB | Up to **60 pages/doc** | 90 days |
+| **Free** | $0 / ¥0 | 10 / mo | 4 MiB | Standard only | 7 days |
+| **Pro** | $19 / ¥39 | 300 / mo | 8 MiB | Up to **20 pages/doc** | 30 days |
+| **Plus** | $29 / ¥99 | 1,000 / mo | 8 MiB | Up to **40 pages/doc** | 60 days |
+| **Team (5 seats)** | $79 / ¥399 | 5,000 / mo | 8 MiB | Up to **60 pages/doc** | 90 days |
 
 ---
 
