@@ -3,6 +3,7 @@
 [![Website](https://img.shields.io/badge/Website-toolkit.fun-0f172a)](https://toolkit.fun/document-to-markdown)
 [![CN Mirror](https://img.shields.io/badge/China_Mirror-cn.toolkit.fun-1e40af)](https://cn.toolkit.fun/document-to-markdown)
 [![MCP Server Card](https://img.shields.io/badge/MCP-Server_Card-10b981)](https://toolkit.fun/.well-known/mcp/server-card.json)
+[![Toolkit Fun on AI Agents Listing](https://aiagentslisting.com/toolkit-fun/badge.svg?claim=0280518f04a0a641a789392310e55bf0)](https://aiagentslisting.com/mcp/toolkit-fun)
 
 Convert **PDF, Office documents (DOCX, DOC, PPTX, PPT, XLSX, CSV, EPUB, RTF, ODT, ODS, ODP)** and **public web URLs** into clean, token-efficient Markdown — available as a **no-login web app**, **REST API**, and **hosted Streamable HTTP MCP server** for Cursor, Claude Desktop, and custom AI agents.
 
