@@ -1,30 +1,43 @@
-# ToolkitFun (`toolkit.fun`) — Document-to-Markdown MCP Server & Document Solutions
+# ToolkitFun (`toolkit.fun`) — Hosted MCP Server & Turnkey Document Solutions
 
 [![Website](https://img.shields.io/badge/Website-toolkit.fun-0f172a)](https://toolkit.fun/document-to-markdown)
 [![CN Mirror](https://img.shields.io/badge/China_Mirror-cn.toolkit.fun-1e40af)](https://cn.toolkit.fun/document-to-markdown)
 [![MCP Server Card](https://img.shields.io/badge/MCP-Server_Card-10b981)](https://toolkit.fun/.well-known/mcp/server-card.json)
 [![Toolkit Fun on AI Agents Listing](https://aiagentslisting.com/toolkit-fun/badge.svg?claim=0280518f04a0a641a789392310e55bf0)](https://aiagentslisting.com/mcp/toolkit-fun)
 
-Convert **PDF, Office documents (DOCX, DOC, PPTX, PPT, XLSX, CSV, EPUB, RTF, ODT, ODS, ODP)** and **public web URLs** into clean, token-efficient Markdown — available as a **no-login web app**, **REST API**, and **hosted Streamable HTTP MCP server** for Cursor, Claude Desktop, and custom AI agents.
+Turnkey **Document & Web-to-AI Solutions** and a **Hosted Streamable HTTP MCP Server** (supporting **OAuth 2.1 + PKCE + DCR / CIMD** as well as static Bearer API tokens) for Claude, Cursor, Windsurf, Glama, and custom AI agents.
 
-> Looking to estimate LLM & OCR/MCP token costs across 30+ providers? See our sister project **[aiplans.dev](https://aiplans.dev)** ([github.com/x2v-co/aiplans](https://github.com/x2v-co/aiplans)).
+> Looking to estimate LLM, OCR & MCP token costs across 30+ providers? See our sister project **[aiplans.dev](https://aiplans.dev)** ([github.com/x2v-co/aiplans](https://github.com/x2v-co/aiplans)).
 
 ---
 
-## Live Endpoints
+## Live Document Solutions & Endpoints
 
 | Surface | Global | China Direct |
 | :--- | :--- | :--- |
-| **Document to Markdown (Web)** | https://toolkit.fun/document-to-markdown | https://cn.toolkit.fun/document-to-markdown |
-| **Solutions Hub** | https://toolkit.fun/solutions | https://cn.toolkit.fun/solutions |
-| **Fillable PDF Form Builder** | https://toolkit.fun/solutions/documents/fillable-pdf | https://cn.toolkit.fun/solutions/documents/fillable-pdf |
+| **Solutions Hub (All 5 Solutions)** | https://toolkit.fun/en/solutions | https://cn.toolkit.fun/solutions |
+| **1. Document to Markdown (PDF / Office / URL)** | https://toolkit.fun/document-to-markdown | https://cn.toolkit.fun/document-to-markdown |
+| **2. Fillable PDF Form Builder** | https://toolkit.fun/en/solutions/documents/fillable-pdf | https://cn.toolkit.fun/solutions/documents/fillable-pdf |
+| **3. PDF Table & Invoice to Excel / CSV** | https://toolkit.fun/en/solutions/documents/pdf-to-excel | https://cn.toolkit.fun/solutions/documents/pdf-to-excel |
+| **4. Batch Fillable PDF Mail Merge (CSV → ZIP)** | https://toolkit.fun/en/solutions/documents/pdf-batch-fill | https://cn.toolkit.fun/solutions/documents/pdf-batch-fill |
+| **5. Web & Docs to AI Knowledge Base (URL → Markdown ZIP)** | https://toolkit.fun/en/solutions/documents/web-to-markdown | https://cn.toolkit.fun/solutions/documents/web-to-markdown |
 | **MCP Endpoint (Streamable HTTP)** | `https://toolkit.fun/mcp?mode=both` | `https://cn.toolkit.fun/mcp?mode=both` |
 | **MCP Server Card (Discovery JSON)** | https://toolkit.fun/.well-known/mcp/server-card.json | https://cn.toolkit.fun/.well-known/mcp/server-card.json |
+| **OAuth 2.1 Metadata (RFC 9728 / RFC 8414)** | https://toolkit.fun/.well-known/oauth-protected-resource · https://toolkit.fun/.well-known/oauth-authorization-server | https://cn.toolkit.fun/.well-known/oauth-protected-resource |
 | **Agent Skill & llms.txt** | https://toolkit.fun/SKILL.md · https://toolkit.fun/llms.txt | https://cn.toolkit.fun/SKILL.md |
 
 ---
 
-## Quick Start: Connect via MCP (Cursor / Claude Desktop / Windsurf)
+## Quick Start: Connect via MCP (Claude / Cursor / Windsurf / Glama)
+
+### Option A: Zero-Config OAuth 2.1 (Recommended for Claude & Modern MCP Clients)
+
+Simply add the remote Streamable HTTP URL — no manual token copying required:
+
+- **Server URL**: `https://toolkit.fun/mcp?mode=both`
+- Supports **MCP Authorization (2025-06-18)** with **OAuth 2.1 + PKCE (S256)**, **Dynamic Client Registration (RFC 7591)**, **Client ID Metadata Documents (CIMD)**, Refresh Token Rotation, and `/oauth/revoke` (RFC 7009).
+
+### Option B: Static Bearer API Token (CLI / CI / Custom Agents)
 
 1. Generate an API token at **[toolkit.fun/app#api](https://toolkit.fun/app#api)** (or `cn.toolkit.fun/app#api`).
 2. Add the hosted Streamable HTTP MCP server to your client config:
@@ -45,21 +58,21 @@ Convert **PDF, Office documents (DOCX, DOC, PPTX, PPT, XLSX, CSV, EPUB, RTF, ODT
 
 ### Exposed MCP Tools
 
-- **`document_to_markdown`**
-  - Inputs: exactly one of `contentBase64`, `contentText`, or `url`, plus optional `filename`, `format`, `quality` (`"standard"` default or `"high"` for Pro+ PDF table reconstruction, two-column reading order, header/footer stripping & scanned PDF OCR), `waitForResult` (default `true`), and `timeoutMs` (up to `25000` ms).
-  - Returns clean Markdown inline if conversion completes within the bounded wait window, or `{ status: "processing", jobId }` for async polling without cancelling the job.
-- **`document_to_markdown_status`**
-  - Polls an async conversion job by `jobId` (strictly scoped to the authenticated owner) and returns Markdown + conversion metadata once finished.
+- **`document_to_markdown`**: Convert PDF, Word (DOC/DOCX), PowerPoint (PPT/PPTX), Excel/CSV, ODT/ODS/ODP, RTF, EPUB, or public web URLs into clean Markdown. Supports `quality: "standard"` (all plans) and `quality: "high"` (Pro+ coordinate-aware PDF table reconstruction, two-column reading order, header/footer stripping & scanned PDF OCR).
+- **`document_to_markdown_status`**: Poll an async conversion job by `jobId` (strictly scoped to the authenticated caller).
+- **`search_tools` / `get_tool` / `run_tool` / `balance`**: Meta-tools for discovering, inspecting, and invoking runnable developer tools plus checking plan quota.
 
 ---
 
 ## Key Capabilities
 
-- **Pro+ High-Accuracy PDF Mode (`quality: "high"`)**: Reconstructs GitHub-Flavored Markdown (GFM) tables, preserves two-column reading order (including CJK layouts), strips running headers/footers, and automatically runs OCR on scanned PDF pages (up to **20 / 40 / 60 pages/doc** on Pro / Plus / Team).
-- **SSRF-Hardened URL-to-Markdown**: Enforces public HTTP/HTTPS only, DNS-pinned unicast IP validation, manual hop-by-hop redirect checks, streaming size caps, and noise removal (`<script>`, `<style>`, `<nav>`, `<footer>`) before converting to clean Markdown.
-- **Isolated Worker Execution**: Document parsing runs in isolated worker threads with zero credential exposure.
-- **No-Login Web Trial**: Try 3 instant presets (0 quota) or convert up to 3 files/URLs per day (≤ 2 MiB) directly at [toolkit.fun/document-to-markdown](https://toolkit.fun/document-to-markdown).
-- **Fillable PDF Form Builder**: Visual AcroForm editor (`Text`, `Checkbox`, `Radio`, `Dropdown`) with 3 no-login interactive templates (`onboarding`, `expense`, `nda`) at [toolkit.fun/solutions/documents/fillable-pdf](https://toolkit.fun/solutions/documents/fillable-pdf).
+- **5 Turnkey Document Workbenches (No-Login Trial)**:
+  - **Document to Markdown**: Instant presets + 3 free guest conversions/day (≤ 2 MiB) + Pro+ High-Accuracy PDF table/two-column & OCR mode (up to **20 / 40 / 60 pages/doc** on Pro / Plus / Team).
+  - **Fillable PDF Form Builder**: Visual AcroForm editor (`Text`, `Checkbox`, `Radio`, `Dropdown`) with 3 interactive templates (`onboarding`, `expense`, `nda`).
+  - **PDF Table & Invoice to Excel / CSV**: Multi-sheet `.xlsx` / `.csv` extraction with inline cell editing and formula-injection sanitization.
+  - **Batch Fillable PDF Mail Merge**: Upload a fillable PDF + CSV to batch-generate flattened/editable PDFs in a single ZIP (full CJK/Unicode font support).
+  - **Web & Docs to AI Knowledge Base**: Batch-convert multiple public documentation URLs into a clean Markdown ZIP with `INDEX.md` & YAML frontmatter, SSRF-hardened.
+- **Security & Isolation**: DNS-pinned SSRF protection on all URL fetches, isolated worker execution, per-token audience/resource isolation, and standard RFC 9728 / RFC 8414 OAuth 2.1 security controls.
 
 ---
 
