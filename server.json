@@ -3,8 +3,18 @@
   "name": "io.github.x2v-co/toolkit-fun",
   "title": "ToolkitFun Document to Markdown",
   "description": "Convert PDF, Office docs & web URLs into clean Markdown, with Pro+ table/two-column & OCR mode.",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "websiteUrl": "https://toolkit.fun/document-to-markdown",
+  "icons": [
+    {
+      "src": "https://toolkit.fun/assets/apple-touch-icon.png",
+      "mimeType": "image/png"
+    },
+    {
+      "src": "https://toolkit.fun/assets/favicon.svg",
+      "mimeType": "image/svg+xml"
+    }
+  ],
   "repository": {
     "url": "https://github.com/x2v-co/toolkit.fun",
     "source": "github",
@@ -13,15 +23,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://toolkit.fun/mcp?mode=both",
-      "headers": [
-        {
-          "name": "Authorization",
-          "description": "Bearer API token generated at https://toolkit.fun/app#api (format: Bearer tk_...)",
-          "isRequired": true,
-          "isSecret": true
-        }
-      ]
+      "url": "https://toolkit.fun/mcp?mode=flat&scope=doc"
     }
   ]
 }
