@@ -3,7 +3,7 @@
   "name": "io.github.x2v-co/toolkit-fun",
   "title": "ToolkitFun Document to Markdown",
   "description": "Convert PDF, Office docs & web URLs into clean Markdown, with Pro+ table/two-column & OCR mode.",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "websiteUrl": "https://toolkit.fun/document-to-markdown",
   "icons": [
     {
@@ -23,7 +23,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://toolkit.fun/mcp?mode=flat&scope=doc"
+      "url": "https://toolkit.fun/mcp/doc"
     }
   ]
 }

@@ -35,8 +35,8 @@ Turnkey **Document & Web-to-AI Solutions** and a **Hosted Streamable HTTP MCP Se
 
 Simply add the remote Streamable HTTP URL — no manual token copying required:
 
-- **Dedicated Document-to-Markdown URL (Recommended for Claude / focused connectors)**: `https://toolkit.fun/mcp?mode=flat&scope=doc` (strictly exposes `document_to_markdown` & `document_to_markdown_status`)
-- **Dedicated PDF-to-Excel URL**: `https://toolkit.fun/mcp?mode=flat&scope=excel` (strictly exposes `pdf_to_excel` for structured JSON, formula-safe CSV, or multi-sheet `.xlsx` Base64)
+- **Dedicated Document-to-Markdown URL (Recommended for Claude / focused connectors)**: `https://toolkit.fun/mcp/doc` (strictly exposes `document_to_markdown` & `document_to_markdown_status`; RFC 9728 metadata at `/.well-known/oauth-protected-resource/mcp/doc`)
+- **Dedicated PDF-to-Excel URL**: `https://toolkit.fun/mcp/excel` (strictly exposes `pdf_to_excel` for structured JSON, formula-safe CSV, or multi-sheet `.xlsx` Base64; RFC 9728 metadata at `/.well-known/oauth-protected-resource/mcp/excel`)
 - **Full Catalog URL**: `https://toolkit.fun/mcp?mode=both`
 - Supports **MCP Authorization (2025-06-18)** with **OAuth 2.1 + PKCE (S256)**, **Dynamic Client Registration (RFC 7591)**, **Client ID Metadata Documents (CIMD)**, Refresh Token Rotation, and `/oauth/revoke` (RFC 7009).
 
