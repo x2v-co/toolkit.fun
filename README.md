@@ -36,6 +36,7 @@ Turnkey **Document & Web-to-AI Solutions** and a **Hosted Streamable HTTP MCP Se
 Simply add the remote Streamable HTTP URL — no manual token copying required:
 
 - **Dedicated Document-to-Markdown URL (Recommended for Claude / focused connectors)**: `https://toolkit.fun/mcp?mode=flat&scope=doc` (strictly exposes `document_to_markdown` & `document_to_markdown_status`)
+- **Dedicated PDF-to-Excel URL**: `https://toolkit.fun/mcp?mode=flat&scope=excel` (strictly exposes `pdf_to_excel` for structured JSON, formula-safe CSV, or multi-sheet `.xlsx` Base64)
 - **Full Catalog URL**: `https://toolkit.fun/mcp?mode=both`
 - Supports **MCP Authorization (2025-06-18)** with **OAuth 2.1 + PKCE (S256)**, **Dynamic Client Registration (RFC 7591)**, **Client ID Metadata Documents (CIMD)**, Refresh Token Rotation, and `/oauth/revoke` (RFC 7009).
 
@@ -62,6 +63,7 @@ Simply add the remote Streamable HTTP URL — no manual token copying required:
 
 - **`document_to_markdown`**: Convert PDF, Word (DOC/DOCX), PowerPoint (PPT/PPTX), Excel/CSV, ODT/ODS/ODP, RTF, EPUB, or public web URLs into clean Markdown. Supports `quality: "standard"` (all plans) and `quality: "high"` (Pro+ coordinate-aware PDF table reconstruction, two-column reading order, header/footer stripping & scanned PDF OCR).
 - **`document_to_markdown_status`**: Poll an async conversion job by `jobId` (strictly scoped to the authenticated caller).
+- **`pdf_to_excel`**: Extract structured tables from PDF financial reports, invoices, and bank statements into JSON rows, formula-safe CSV, or a multi-sheet `.xlsx` workbook (Base64). Supports Pro+ scanned PDF OCR (`quality: "high"`) and automatic quota refund on zero-table scans.
 - **`search_tools` / `get_tool` / `run_tool` / `balance`**: Meta-tools for discovering, inspecting, and invoking runnable developer tools plus checking plan quota.
 
 ---
