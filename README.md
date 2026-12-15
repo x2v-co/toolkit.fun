@@ -3,6 +3,7 @@
 [![Website](https://img.shields.io/badge/Website-toolkit.fun-0f172a)](https://toolkit.fun/document-to-markdown)
 [![CN Mirror](https://img.shields.io/badge/China_Mirror-cn.toolkit.fun-1e40af)](https://cn.toolkit.fun/document-to-markdown)
 [![MCP Server Card](https://img.shields.io/badge/MCP-Server_Card-10b981)](https://toolkit.fun/.well-known/mcp/server-card.json)
+[![ToolkitFun MCP connector](https://glama.ai/mcp/connectors/io.github.x2v-co/toolkit-fun/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.x2v-co/toolkit-fun)
 [![Toolkit Fun on AI Agents Listing](https://aiagentslisting.com/toolkit-fun/badge.svg?claim=0280518f04a0a641a789392310e55bf0)](https://aiagentslisting.com/mcp/toolkit-fun)
 
 Turnkey **Document & Web-to-AI Solutions** and a **Hosted Streamable HTTP MCP Server** (supporting **OAuth 2.1 + PKCE + DCR / CIMD** as well as static Bearer API tokens) for Claude, Cursor, Windsurf, Glama, and custom AI agents.
@@ -34,7 +35,8 @@ Turnkey **Document & Web-to-AI Solutions** and a **Hosted Streamable HTTP MCP Se
 
 Simply add the remote Streamable HTTP URL — no manual token copying required:
 
-- **Server URL**: `https://toolkit.fun/mcp?mode=both`
+- **Dedicated Document-to-Markdown URL (Recommended for Claude / focused connectors)**: `https://toolkit.fun/mcp?mode=flat&scope=doc` (strictly exposes `document_to_markdown` & `document_to_markdown_status`)
+- **Full Catalog URL**: `https://toolkit.fun/mcp?mode=both`
 - Supports **MCP Authorization (2025-06-18)** with **OAuth 2.1 + PKCE (S256)**, **Dynamic Client Registration (RFC 7591)**, **Client ID Metadata Documents (CIMD)**, Refresh Token Rotation, and `/oauth/revoke` (RFC 7009).
 
 ### Option B: Static Bearer API Token (CLI / CI / Custom Agents)
