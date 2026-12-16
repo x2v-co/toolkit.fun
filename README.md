@@ -2,6 +2,7 @@
 
 [![Website](https://img.shields.io/badge/Website-toolkit.fun-0f172a)](https://toolkit.fun/document-to-markdown)
 [![CN Mirror](https://img.shields.io/badge/China_Mirror-cn.toolkit.fun-1e40af)](https://cn.toolkit.fun/document-to-markdown)
+[![Claude Connectors Directory](https://img.shields.io/badge/Claude-Connectors_Directory-d97757)](https://claude.ai/directory/connectors/toolkitfun-document-to-markdown)
 [![MCP Server Card](https://img.shields.io/badge/MCP-Server_Card-10b981)](https://toolkit.fun/.well-known/mcp/server-card.json)
 [![ToolkitFun MCP connector](https://glama.ai/mcp/connectors/io.github.x2v-co/toolkit-fun/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.x2v-co/toolkit-fun)
 [![Toolkit Fun on AI Agents Listing](https://aiagentslisting.com/toolkit-fun/badge.svg?claim=0280518f04a0a641a789392310e55bf0)](https://aiagentslisting.com/mcp/toolkit-fun)
@@ -35,7 +36,7 @@ Turnkey **Document & Web-to-AI Solutions** and a **Hosted Streamable HTTP MCP Se
 
 Simply add the remote Streamable HTTP URL — no manual token copying required:
 
-- **Dedicated Document-to-Markdown URL (Recommended for Claude / focused connectors)**: `https://toolkit.fun/mcp/doc` (strictly exposes `document_to_markdown` & `document_to_markdown_status`; RFC 9728 metadata at `/.well-known/oauth-protected-resource/mcp/doc`)
+- **Dedicated Document-to-Markdown URL (Recommended for Claude / focused connectors)**: `https://toolkit.fun/mcp/doc` — also installable directly from the **[Claude Connectors Directory](https://claude.ai/directory/connectors/toolkitfun-document-to-markdown)** (strictly exposes `document_to_markdown` & `document_to_markdown_status`; RFC 9728 metadata at `/.well-known/oauth-protected-resource/mcp/doc`)
 - **Dedicated PDF-to-Excel URL**: `https://toolkit.fun/mcp/excel` (strictly exposes `pdf_to_excel` for structured JSON, formula-safe CSV, or multi-sheet `.xlsx` Base64; RFC 9728 metadata at `/.well-known/oauth-protected-resource/mcp/excel`)
 - **Full Catalog URL**: `https://toolkit.fun/mcp?mode=both`
 - Supports **MCP Authorization (2025-06-18)** with **OAuth 2.1 + PKCE (S256)**, **Dynamic Client Registration (RFC 7591)**, **Client ID Metadata Documents (CIMD)**, Refresh Token Rotation, and `/oauth/revoke` (RFC 7009).
