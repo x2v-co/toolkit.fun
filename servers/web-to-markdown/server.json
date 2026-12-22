@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.x2v-co/toolkit-fun-web-to-markdown",
+  "title": "ToolkitFun Web to Markdown",
+  "description": "Batch-convert 1-20 public web/docs URLs into clean AI Markdown, YAML frontmatter, or a RAG ZIP.",
+  "version": "1.0.0",
+  "websiteUrl": "https://toolkit.fun/en/solutions/documents/web-to-markdown",
+  "icons": [
+    {
+      "src": "https://toolkit.fun/assets/apple-touch-icon.png",
+      "mimeType": "image/png"
+    },
+    {
+      "src": "https://toolkit.fun/assets/favicon.svg",
+      "mimeType": "image/svg+xml"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/x2v-co/toolkit.fun",
+    "source": "github",
+    "id": "1121109073"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://toolkit.fun/mcp/web"
+    }
+  ]
+}

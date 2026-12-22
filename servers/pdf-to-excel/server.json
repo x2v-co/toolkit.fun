@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.x2v-co/toolkit-fun-pdf-to-excel",
+  "title": "ToolkitFun PDF to Excel",
+  "description": "Extract PDF tables (Base64 or public URL) into JSON, formula-safe CSV, or multi-sheet Excel (.xlsx).",
+  "version": "1.0.0",
+  "websiteUrl": "https://toolkit.fun/en/solutions/documents/pdf-to-excel",
+  "icons": [
+    {
+      "src": "https://toolkit.fun/assets/apple-touch-icon.png",
+      "mimeType": "image/png"
+    },
+    {
+      "src": "https://toolkit.fun/assets/favicon.svg",
+      "mimeType": "image/svg+xml"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/x2v-co/toolkit.fun",
+    "source": "github",
+    "id": "1121109073"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://toolkit.fun/mcp/excel"
+    }
+  ]
+}

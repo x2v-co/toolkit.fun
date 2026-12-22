@@ -1,465 +1,548 @@
 {
-  "schemaVersion": "1.0",
-  "protocolVersion": "2025-06-18",
-  "serverInfo": {
-    "name": "toolkit.fun",
-    "version": "2.0.0",
-    "title": "ToolkitFun Document & Developer MCP Server",
-    "description": "Convert PDF, Word (DOC/DOCX), PowerPoint, Excel/CSV, EPUB, and public web URLs into clean LLM-ready Markdown, extract PDF tables into Excel/CSV, and discover/invoke runnable developer tools via one hosted Streamable HTTP MCP server.",
-    "homepage": "https://toolkit.fun/document-to-markdown",
-    "documentationUrl": "https://toolkit.fun/app#api",
-    "pricingUrl": "https://toolkit.fun/pricing",
-    "icon": "https://toolkit.fun/assets/favicon.svg?v=20260822-logo",
-    "vendor": {
-      "name": "x2v",
-      "url": "https://x2v.co"
-    }
-  },
-  "transport": {
-    "type": "streamable-http",
-    "endpoint": "https://toolkit.fun/mcp?mode=both",
-    "supportedModes": [
-      "both",
-      "meta",
-      "flat"
-    ],
-    "supportedScopes": [
-      "all",
-      "doc",
-      "excel"
-    ]
-  },
-  "authentication": {
-    "required": true,
-    "type": "bearer",
-    "header": "Authorization",
-    "prefix": "Bearer ",
-    "tokenUrl": "https://toolkit.fun/app#api",
-    "documentationUrl": "https://toolkit.fun/document-to-markdown",
-    "oauth2": {
-      "supported": true,
-      "cimdSupported": true,
-      "resourceMetadataUrl": "https://toolkit.fun/.well-known/oauth-protected-resource",
-      "authorizationServerMetadataUrl": "https://toolkit.fun/.well-known/oauth-authorization-server",
-      "scopes": [
-        "mcp:tools"
-      ]
-    }
-  },
-  "capabilities": {
-    "tools": {},
-    "resources": {},
-    "extensions": {
-      "io.modelcontextprotocol/skills": {}
-    }
-  },
-  "tools": [
-    {
-      "name": "document_to_markdown",
-      "title": "Document to Markdown",
-      "description": "Convert PDF, Word (DOC/DOCX), PowerPoint (PPT/PPTX), Excel/CSV, ODT/ODS/ODP, RTF, EPUB documents or public web page/document URLs into clean Markdown. Uses your plan doc_convert quota and file size limit. Provide exactly one of contentBase64, contentText, or url (filename is optional when url is provided). Waits up to timeoutMs (default 25s) when waitForResult is true, or returns a jobId to poll with document_to_markdown_status.",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "filename": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 240,
-            "pattern": "\\S",
-            "description": "Filename including extension (required for contentBase64/contentText; optional for url)."
-          },
-          "contentBase64": {
-            "type": "string",
-            "description": "Base64-encoded document bytes. Provide exactly one of contentBase64, contentText, or url."
-          },
-          "contentText": {
-            "type": "string",
-            "description": "Plain-text document content (e.g. CSV or RTF). Provide exactly one of contentBase64, contentText, or url."
-          },
-          "url": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 4096,
-            "pattern": "\\S",
-            "description": "Public http/https web page or remote document URL to fetch and convert to clean Markdown. Provide exactly one of contentBase64, contentText, or url."
-          },
-          "format": {
-            "type": "string",
-            "enum": [
-              "doc",
-              "docx",
-              "odt",
-              "pdf",
-              "ppt",
-              "pptx",
-              "rtf",
-              "epub",
-              "xlsx",
-              "ods",
-              "odp",
-              "csv",
-              "html"
-            ],
-            "description": "Optional format override."
-          },
-          "quality": {
-            "type": "string",
-            "enum": [
-              "standard",
-              "high"
-            ],
-            "default": "standard",
-            "description": "Conversion fidelity mode: standard (all plans) or high (Pro/Plus/Team: coordinate-aware PDF table reconstruction, multi-column reading order, header/footer removal, and scanned PDF OCR)."
-          },
-          "waitForResult": {
-            "type": "boolean",
-            "default": true,
-            "description": "Whether to wait up to timeoutMs for conversion completion (default true)."
-          },
-          "timeoutMs": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 25000,
-            "default": 25000,
-            "description": "Maximum wait duration in milliseconds (0-25000)."
-          },
-          "max_cost": {
-            "type": [
-              "number",
-              "string"
-            ],
-            "description": "Forwarded to the execution cost guard."
-          },
-          "idempotency_key": {
-            "type": "string",
-            "description": "Forwarded to execution; overrides the Idempotency-Key header."
-          }
+    "schemaVersion": "1.0",
+    "protocolVersion": "2025-06-18",
+    "serverInfo": {
+        "name": "toolkit.fun",
+        "version": "2.0.0",
+        "title": "ToolkitFun Document & Developer MCP Server",
+        "description": "Convert PDF, Word (DOC/DOCX), PowerPoint, Excel/CSV, EPUB, and public web URLs into clean LLM-ready Markdown, extract PDF tables into Excel/CSV, and discover/invoke runnable developer tools via one hosted Streamable HTTP MCP server.",
+        "homepage": "https://toolkit.fun/document-to-markdown",
+        "documentationUrl": "https://toolkit.fun/app#api",
+        "pricingUrl": "https://toolkit.fun/pricing",
+        "icon": "https://toolkit.fun/assets/favicon.svg?v=20260822-logo",
+        "vendor": {
+            "name": "x2v",
+            "url": "https://x2v.co"
         }
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": true
-      },
-      "_meta": {
-        "toolkit": {
-          "slug": "document-to-markdown",
-          "version": "1",
-          "requiresConfirmation": false,
-          "riskTier": "read",
-          "capabilities": {
-            "network": true,
-            "ai": false
-          }
-        }
-      }
     },
-    {
-      "name": "document_to_markdown_status",
-      "title": "Document to Markdown Status",
-      "description": "Check status of a document_to_markdown conversion job owned by the authenticated caller and return the resulting Markdown and metadata once completed.",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "jobId"
+    "transport": {
+        "type": "streamable-http",
+        "endpoint": "https://toolkit.fun/mcp?mode=both",
+        "supportedModes": [
+            "both",
+            "meta",
+            "flat"
         ],
-        "properties": {
-          "jobId": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 64,
-            "pattern": "\\S",
-            "description": "Conversion jobId returned by document_to_markdown."
-          }
+        "supportedScopes": [
+            "all",
+            "doc",
+            "excel",
+            "web"
+        ]
+    },
+    "authentication": {
+        "required": true,
+        "type": "bearer",
+        "header": "Authorization",
+        "prefix": "Bearer ",
+        "tokenUrl": "https://toolkit.fun/app#api",
+        "documentationUrl": "https://toolkit.fun/document-to-markdown",
+        "oauth2": {
+            "supported": true,
+            "cimdSupported": true,
+            "resourceMetadataUrl": "https://toolkit.fun/.well-known/oauth-protected-resource",
+            "authorizationServerMetadataUrl": "https://toolkit.fun/.well-known/oauth-authorization-server",
+            "scopes": [
+                "mcp:tools"
+            ]
         }
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      },
-      "_meta": {
-        "toolkit": {
-          "slug": "document-to-markdown",
-          "version": "1",
-          "requiresConfirmation": false,
-          "riskTier": "read",
-          "capabilities": {
-            "network": false,
-            "ai": false
-          }
+    },
+    "capabilities": {
+        "tools": {},
+        "resources": {},
+        "extensions": {
+            "io.modelcontextprotocol/skills": {}
         }
-      }
     },
-    {
-      "name": "pdf_to_excel",
-      "title": "PDF Tables to Excel & CSV",
-      "description": "Extract structured tables from PDF financial reports, invoices, and bank statements into JSON rows, formula-safe CSV, or a multi-sheet .xlsx workbook (Base64). Uses your plan doc_convert quota and file size limit. Standard mode extracts native PDF text tables (Free: up to 5 pages, Paid: up to 15 pages); Pro/Plus/Team quality=\"high\" enables scanned PDF OCR (up to 20/40/60 pages). Automatically refunds quota if a scanned PDF yields zero tables.",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "contentBase64"
-        ],
-        "properties": {
-          "contentBase64": {
-            "type": "string",
-            "minLength": 1,
-            "description": "Base64-encoded PDF bytes (optional data:application/pdf;base64, prefix supported). Max size follows your plan limit (Free 4 MiB, Pro/Plus/Team 8 MiB)."
-          },
-          "filename": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 240,
-            "pattern": "\\S",
-            "default": "document.pdf",
-            "description": "Optional PDF filename used for metadata and exported .xlsx naming."
-          },
-          "quality": {
-            "type": "string",
-            "enum": [
-              "standard",
-              "high"
-            ],
-            "default": "standard",
-            "description": "Extraction mode: standard (all plans, native PDF text tables) or high (Pro/Plus/Team: scanned PDF OCR and higher page cap)."
-          },
-          "outputFormat": {
-            "type": "string",
-            "enum": [
-              "json",
-              "csv",
-              "xlsx_base64"
-            ],
-            "default": "json",
-            "description": "Output representation: json (structured tables array), csv (formula-safe combined CSV), or xlsx_base64 (multi-sheet .xlsx workbook encoded as Base64)."
-          },
-          "neutralizeFormulas": {
-            "type": "boolean",
-            "default": true,
-            "description": "Prefix spreadsheet formula triggers (=, +, -, @) in CSV output to prevent Excel formula injection (default true; xlsx_base64 always neutralizes formulas)."
-          },
-          "max_cost": {
-            "type": [
-              "number",
-              "string"
-            ],
-            "description": "Forwarded to the execution cost guard."
-          },
-          "idempotency_key": {
-            "type": "string",
-            "description": "Forwarded to execution; overrides the Idempotency-Key header."
-          }
-        }
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      },
-      "_meta": {
-        "toolkit": {
-          "slug": "pdf-to-excel",
-          "version": "1",
-          "requiresConfirmation": false,
-          "riskTier": "read",
-          "capabilities": {
-            "network": false,
-            "ai": true
-          }
-        }
-      }
-    },
-    {
-      "name": "search_tools",
-      "title": "Search Tools",
-      "description": "Search accessible tools by name, slug or summary. Inspect a tool with get_tool before running it. Pricing and measured health are returned when available.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "query": {
-            "type": "string",
-            "maxLength": 500
-          },
-          "limit": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 50,
-            "default": 10
-          },
-          "category": {
-            "type": "string",
-            "maxLength": 100
-          }
-        },
-        "additionalProperties": false
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "get_tool",
-      "title": "Get Tool Details",
-      "description": "Get an accessible tool by id, including its full inputSchema, pricing and measured health.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 200,
-            "pattern": "\\S"
-          }
-        },
-        "required": [
-          "id"
-        ],
-        "additionalProperties": false
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "run_tool",
-      "title": "Run Tool",
-      "description": "Execute an accessible tool by id using the same runtime, quota and charging path as a direct MCP call. Pass the tool input and parameters in arguments.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 200,
-            "pattern": "\\S"
-          },
-          "arguments": {
-            "type": "object",
-            "additionalProperties": true
-          },
-          "max_cost": {
-            "type": [
-              "number",
-              "string"
-            ],
-            "description": "Forwarded to the execution cost guard."
-          },
-          "idempotency_key": {
-            "type": "string",
-            "description": "Forwarded to execution; overrides the Idempotency-Key header."
-          }
-        },
-        "required": [
-          "id",
-          "arguments"
-        ],
-        "additionalProperties": false
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "idempotentHint": false,
-        "openWorldHint": true
-      }
-    },
-    {
-      "name": "balance",
-      "title": "Account Quota & Balance",
-      "description": "Get the authenticated caller billing subject and current cloud run quota from the usage ledger.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {},
-        "additionalProperties": false
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
-    }
-  ],
-  "resources": [
-    {
-      "uri": "skill://toolkitfun/SKILL.md",
-      "name": "toolkitfun",
-      "description": "Discover, inspect, and run ToolkitFun sandboxed tools over MCP or REST. Trigger when a user wants ToolkitFun, a reusable data transformation, or an agent tool; search the catalog before writing a new script when that fits the user's request.",
-      "mimeType": "text/markdown",
-      "size": 6123
-    }
-  ],
-  "prompts": [],
-  "skills": [
-    {
-      "uri": "skill://toolkitfun/SKILL.md",
-      "frontmatter": {
-        "name": "toolkitfun",
-        "version": "1.0.0",
-        "description": "Discover, inspect, and run ToolkitFun sandboxed tools over MCP or REST. Trigger when a user wants ToolkitFun, a reusable data transformation, or an agent tool; search the catalog before writing a new script when that fits the user's request."
-      },
-      "resources": [
+    "tools": [
         {
-          "uri": "skill://toolkitfun/SKILL.md",
-          "digest": "sha256:0e56d3aeb38e5c3f50f262fca25ca6a66b1a3aeb455ee2e62adb005f912b5a89",
-          "size": 6123
+            "name": "document_to_markdown",
+            "title": "Document to Markdown",
+            "description": "Convert PDF, Word (DOC/DOCX), PowerPoint (PPT/PPTX), Excel/CSV, ODT/ODS/ODP, RTF, EPUB documents or public web page/document URLs into clean Markdown. Uses your plan doc_convert quota and file size limit. Provide exactly one of contentBase64, contentText, or url (filename is optional when url is provided). Waits up to timeoutMs (default 25s) when waitForResult is true, or returns a jobId to poll with document_to_markdown_status.",
+            "inputSchema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                    "filename": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 240,
+                        "pattern": "\\S",
+                        "description": "Filename including extension (required for contentBase64/contentText; optional for url)."
+                    },
+                    "contentBase64": {
+                        "type": "string",
+                        "description": "Base64-encoded document bytes. Provide exactly one of contentBase64, contentText, or url."
+                    },
+                    "contentText": {
+                        "type": "string",
+                        "description": "Plain-text document content (e.g. CSV or RTF). Provide exactly one of contentBase64, contentText, or url."
+                    },
+                    "url": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096,
+                        "pattern": "\\S",
+                        "description": "Public http/https web page or remote document URL to fetch and convert to clean Markdown. Provide exactly one of contentBase64, contentText, or url."
+                    },
+                    "format": {
+                        "type": "string",
+                        "enum": [
+                            "doc",
+                            "docx",
+                            "odt",
+                            "pdf",
+                            "ppt",
+                            "pptx",
+                            "rtf",
+                            "epub",
+                            "xlsx",
+                            "ods",
+                            "odp",
+                            "csv",
+                            "html"
+                        ],
+                        "description": "Optional format override."
+                    },
+                    "quality": {
+                        "type": "string",
+                        "enum": [
+                            "standard",
+                            "high"
+                        ],
+                        "default": "standard",
+                        "description": "Conversion fidelity mode: standard (all plans) or high (Pro/Plus/Team: coordinate-aware PDF table reconstruction, multi-column reading order, header/footer removal, and scanned PDF OCR)."
+                    },
+                    "waitForResult": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "Whether to wait up to timeoutMs for conversion completion (default true)."
+                    },
+                    "timeoutMs": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 25000,
+                        "default": 25000,
+                        "description": "Maximum wait duration in milliseconds (0-25000)."
+                    },
+                    "max_cost": {
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "description": "Forwarded to the execution cost guard."
+                    },
+                    "idempotency_key": {
+                        "type": "string",
+                        "description": "Forwarded to execution; overrides the Idempotency-Key header."
+                    }
+                }
+            },
+            "annotations": {
+                "title": "Document to Markdown",
+                "readOnlyHint": false,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": true
+            },
+            "_meta": {
+                "toolkit": {
+                    "slug": "document-to-markdown",
+                    "version": "1",
+                    "requiresConfirmation": false,
+                    "riskTier": "read",
+                    "capabilities": {
+                        "network": true,
+                        "ai": false
+                    }
+                }
+            }
+        },
+        {
+            "name": "document_to_markdown_status",
+            "title": "Document to Markdown Status",
+            "description": "Check status of a document_to_markdown conversion job owned by the authenticated caller and return the resulting Markdown and metadata once completed.",
+            "inputSchema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "jobId"
+                ],
+                "properties": {
+                    "jobId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "pattern": "\\S",
+                        "description": "Conversion jobId returned by document_to_markdown."
+                    }
+                }
+            },
+            "annotations": {
+                "title": "Document to Markdown Status",
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+            },
+            "_meta": {
+                "toolkit": {
+                    "slug": "document-to-markdown",
+                    "version": "1",
+                    "requiresConfirmation": false,
+                    "riskTier": "read",
+                    "capabilities": {
+                        "network": false,
+                        "ai": false
+                    }
+                }
+            }
+        },
+        {
+            "name": "pdf_to_excel",
+            "title": "PDF Tables to Excel & CSV",
+            "description": "Extract structured tables from PDF financial reports, invoices, and bank statements (via Base64 bytes or a public http/https PDF URL with DNS-pinned SSRF protection) into JSON rows, formula-safe CSV, or a multi-sheet .xlsx workbook (Base64). Provide exactly one of contentBase64 or url. Uses your plan doc_convert quota and file size limit. Standard mode extracts native PDF text tables (Free: up to 5 pages, Paid: up to 15 pages); Pro/Plus/Team quality=\"high\" enables scanned PDF OCR (up to 20/40/60 pages). Automatically refunds quota if a scanned PDF yields zero tables.",
+            "inputSchema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                    "contentBase64": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Base64-encoded PDF bytes (optional data:application/pdf;base64, prefix supported). Max size follows your plan limit (Free 4 MiB, Pro/Plus/Team 8 MiB). Provide exactly one of contentBase64 or url."
+                    },
+                    "url": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096,
+                        "pattern": "\\S",
+                        "description": "Public http/https URL of a PDF document to fetch and extract tables from (DNS-pinned SSRF protection). Provide exactly one of contentBase64 or url."
+                    },
+                    "filename": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 240,
+                        "pattern": "\\S",
+                        "default": "document.pdf",
+                        "description": "Optional PDF filename used for metadata and exported .xlsx naming."
+                    },
+                    "quality": {
+                        "type": "string",
+                        "enum": [
+                            "standard",
+                            "high"
+                        ],
+                        "default": "standard",
+                        "description": "Extraction mode: standard (all plans, native PDF text tables) or high (Pro/Plus/Team: scanned PDF OCR and higher page cap)."
+                    },
+                    "outputFormat": {
+                        "type": "string",
+                        "enum": [
+                            "json",
+                            "csv",
+                            "xlsx_base64"
+                        ],
+                        "default": "json",
+                        "description": "Output representation: json (structured tables array), csv (formula-safe combined CSV), or xlsx_base64 (multi-sheet .xlsx workbook encoded as Base64)."
+                    },
+                    "neutralizeFormulas": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "Prefix spreadsheet formula triggers (=, +, -, @) in CSV output to prevent Excel formula injection (default true; xlsx_base64 always neutralizes formulas)."
+                    },
+                    "max_cost": {
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "description": "Forwarded to the execution cost guard."
+                    },
+                    "idempotency_key": {
+                        "type": "string",
+                        "description": "Forwarded to execution; overrides the Idempotency-Key header."
+                    }
+                }
+            },
+            "annotations": {
+                "title": "PDF Tables to Excel & CSV",
+                "readOnlyHint": false,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": true
+            },
+            "_meta": {
+                "toolkit": {
+                    "slug": "pdf-to-excel",
+                    "version": "1",
+                    "requiresConfirmation": false,
+                    "riskTier": "read",
+                    "capabilities": {
+                        "network": true,
+                        "ai": true
+                    }
+                }
+            }
+        },
+        {
+            "name": "web_to_markdown",
+            "title": "Web & Docs to AI Markdown",
+            "description": "Batch-fetch 1 to 20 public web pages or documentation URLs (DNS-pinned SSRF protection), strip boilerplate into clean Markdown with optional YAML frontmatter and token-savings metrics, and return structured JSON, combined Markdown, or a Base64 knowledge-base ZIP (INDEX.md + manifest.json + pages). Uses 1 plan doc_convert credit per batch (Free: up to 3 URLs/batch, Pro: up to 10, Plus/Team: up to 20). Automatically refunds quota if all URLs fail.",
+            "inputSchema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "urls"
+                ],
+                "properties": {
+                    "urls": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 20,
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 4096,
+                            "pattern": "\\S"
+                        },
+                        "description": "List of 1 to 20 public http/https web page or documentation URLs (Free: up to 3, Pro: up to 10, Plus/Team: up to 20)."
+                    },
+                    "includeFrontmatter": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "Prepend YAML frontmatter (title, url, tokens) to each page in combined Markdown / ZIP output (default true)."
+                    },
+                    "outputFormat": {
+                        "type": "string",
+                        "enum": [
+                            "json",
+                            "markdown",
+                            "zip_base64"
+                        ],
+                        "default": "json",
+                        "description": "Output representation: json (per-page Markdown + summary metrics), markdown (combined INDEX + pages), or zip_base64 (full RAG knowledge-base .zip encoded as Base64)."
+                    },
+                    "max_cost": {
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "description": "Forwarded to the execution cost guard."
+                    },
+                    "idempotency_key": {
+                        "type": "string",
+                        "description": "Forwarded to execution; overrides the Idempotency-Key header."
+                    }
+                }
+            },
+            "annotations": {
+                "title": "Web & Docs to AI Markdown",
+                "readOnlyHint": false,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": true
+            },
+            "_meta": {
+                "toolkit": {
+                    "slug": "web-to-markdown",
+                    "version": "1",
+                    "requiresConfirmation": false,
+                    "riskTier": "read",
+                    "capabilities": {
+                        "network": true,
+                        "ai": false
+                    }
+                }
+            }
+        },
+        {
+            "name": "search_tools",
+            "title": "Search Tools",
+            "description": "Search accessible tools by name, slug or summary. Inspect a tool with get_tool before running it. Pricing and measured health are returned when available.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "maxLength": 500
+                    },
+                    "limit": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 50,
+                        "default": 10
+                    },
+                    "category": {
+                        "type": "string",
+                        "maxLength": 100
+                    }
+                },
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false,
+                "title": "Search Tools"
+            }
+        },
+        {
+            "name": "get_tool",
+            "title": "Get Tool Details",
+            "description": "Get an accessible tool by id, including its full inputSchema, pricing and measured health.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "pattern": "\\S"
+                    }
+                },
+                "required": [
+                    "id"
+                ],
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false,
+                "title": "Get Tool Details"
+            }
+        },
+        {
+            "name": "run_tool",
+            "title": "Run Tool",
+            "description": "Execute an accessible tool by id using the same runtime, quota and charging path as a direct MCP call. Pass the tool input and parameters in arguments.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "pattern": "\\S"
+                    },
+                    "arguments": {
+                        "type": "object",
+                        "additionalProperties": true
+                    },
+                    "max_cost": {
+                        "type": [
+                            "number",
+                            "string"
+                        ],
+                        "description": "Forwarded to the execution cost guard."
+                    },
+                    "idempotency_key": {
+                        "type": "string",
+                        "description": "Forwarded to execution; overrides the Idempotency-Key header."
+                    }
+                },
+                "required": [
+                    "id",
+                    "arguments"
+                ],
+                "additionalProperties": false
+            },
+            "annotations": {
+                "title": "Run Tool",
+                "readOnlyHint": false,
+                "destructiveHint": false,
+                "idempotentHint": false,
+                "openWorldHint": true
+            }
+        },
+        {
+            "name": "balance",
+            "title": "Account Quota & Balance",
+            "description": "Get the authenticated caller billing subject and current cloud run quota from the usage ledger.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false,
+                "title": "Account Quota & Balance"
+            }
         }
-      ]
-    }
-  ],
-  "pricing": {
-    "currency": "USD",
-    "freeTier": {
-      "docConvertPerMonth": 10,
-      "maxFileBytes": 4194304,
-      "batchMax": 2,
-      "retentionDays": 7,
-      "highAccuracyMaxPages": 0
-    },
-    "paidPlans": [
-      {
-        "plan": "pro",
-        "priceMonthlyUsd": 19,
-        "priceMonthlyCny": 39,
-        "docConvertPerMonth": 300,
-        "maxFileBytes": 8388608,
-        "batchMax": 20,
-        "retentionDays": 30,
-        "highAccuracyMaxPages": 20
-      },
-      {
-        "plan": "plus",
-        "priceMonthlyUsd": 29,
-        "priceMonthlyCny": 99,
-        "docConvertPerMonth": 1000,
-        "maxFileBytes": 8388608,
-        "batchMax": 20,
-        "retentionDays": 60,
-        "highAccuracyMaxPages": 40
-      },
-      {
-        "plan": "team",
-        "priceMonthlyUsd": 79,
-        "priceMonthlyCny": 399,
-        "docConvertPerMonth": 5000,
-        "maxFileBytes": 8388608,
-        "batchMax": 20,
-        "retentionDays": 90,
-        "highAccuracyMaxPages": 60,
-        "seats": 5
-      }
     ],
-    "pricingUrl": "https://toolkit.fun/pricing"
-  }
+    "resources": [
+        {
+            "uri": "skill://toolkitfun/SKILL.md",
+            "name": "toolkitfun",
+            "description": "Discover, inspect, and run ToolkitFun sandboxed tools over MCP or REST. Trigger when a user wants ToolkitFun, a reusable data transformation, or an agent tool; search the catalog before writing a new script when that fits the user's request.",
+            "mimeType": "text/markdown",
+            "size": 6123
+        }
+    ],
+    "prompts": [],
+    "skills": [
+        {
+            "uri": "skill://toolkitfun/SKILL.md",
+            "frontmatter": {
+                "name": "toolkitfun",
+                "version": "1.0.0",
+                "description": "Discover, inspect, and run ToolkitFun sandboxed tools over MCP or REST. Trigger when a user wants ToolkitFun, a reusable data transformation, or an agent tool; search the catalog before writing a new script when that fits the user's request."
+            },
+            "resources": [
+                {
+                    "uri": "skill://toolkitfun/SKILL.md",
+                    "digest": "sha256:0e56d3aeb38e5c3f50f262fca25ca6a66b1a3aeb455ee2e62adb005f912b5a89",
+                    "size": 6123
+                }
+            ]
+        }
+    ],
+    "pricing": {
+        "currency": "USD",
+        "freeTier": {
+            "docConvertPerMonth": 10,
+            "maxFileBytes": 4194304,
+            "batchMax": 2,
+            "retentionDays": 7,
+            "highAccuracyMaxPages": 0
+        },
+        "paidPlans": [
+            {
+                "plan": "pro",
+                "priceMonthlyUsd": 19,
+                "priceMonthlyCny": 39,
+                "docConvertPerMonth": 300,
+                "maxFileBytes": 8388608,
+                "batchMax": 20,
+                "retentionDays": 30,
+                "highAccuracyMaxPages": 20
+            },
+            {
+                "plan": "plus",
+                "priceMonthlyUsd": 29,
+                "priceMonthlyCny": 99,
+                "docConvertPerMonth": 1000,
+                "maxFileBytes": 8388608,
+                "batchMax": 20,
+                "retentionDays": 60,
+                "highAccuracyMaxPages": 40
+            },
+            {
+                "plan": "team",
+                "priceMonthlyUsd": 79,
+                "priceMonthlyCny": 399,
+                "docConvertPerMonth": 5000,
+                "maxFileBytes": 8388608,
+                "batchMax": 20,
+                "retentionDays": 90,
+                "highAccuracyMaxPages": 60,
+                "seats": 5
+            }
+        ],
+        "pricingUrl": "https://toolkit.fun/pricing"
+    }
 }
